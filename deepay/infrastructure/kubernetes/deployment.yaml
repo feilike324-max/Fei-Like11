@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: deepay-merchant-portal
+  namespace: deepay-saas-v2
+  labels:
+    app: deepay-merchant
+    tier: microservice
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: deepay-merchant
+  template:
+    metadata:
+      labels:
+        app: deepay-merchant
+    spec:
+      containers:
+        - name: deepay-merchant-server
+          image: gcr.io/deepay-enterprise/merchant-service:v2.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+            - name: PORT
+              value: "3000"
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: cloudsql-postgres-secret
+                  key: database_private_url
+            - name: REDIS_URL
+              value: "redis-sentinel.deepay-saas-v2.svc.cluster.local:6379"
+            - name: KAFKA_BROKERS
+              value: "kafka-cluster-kafka-bootstrap.deepay-saas-v2.svc.cluster.local:9092"
+            - name: ENCRYPTION_KEY_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: kms-cryptographic-keys
+                  key: data_encryption_key
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1024Mi"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 3000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: deepay-merchant-svc
+  namespace: deepay-saas-v2
+spec:
+  type: ClusterIP
+  ports:
+    - port: 3000
+      targetPort: 3000
+  selector:
+    app: deepay-merchant

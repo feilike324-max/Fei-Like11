@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base style overrides to apply light/slate dashboard mode */
+body {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar to match luxury layout style */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Main content wrapper styles */
+main, .main-content-area {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+/* Style cards inside main to convert them to gorgeous light-slate theme */
+main .bg-slate-900:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-905:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-900\/60:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-900\/40:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-950\/40:not(.cognitive-trace *):not(#cognitive_trace_stream *) {
+  background-color: #FFFFFF !important;
+  border-color: #E2E8F0 !important;
+  color: #0F172A !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* Inside white cards, make borders light and subtle */
+main *:not(.cognitive-trace *):not(#cognitive_trace_stream *), 
+.main-content-area *:not(.cognitive-trace *):not(#cognitive_trace_stream *) {
+  border-color: #E2E8F0 !important;
+}
+
+/* Convert text colors to dark slate for readability */
+main .text-white:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .text-slate-100:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .text-slate-200:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .text-slate-300:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+.main-content-area .text-white:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+.main-content-area .text-slate-100:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+.main-content-area .text-slate-200:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+.main-content-area .text-slate-300:not(.cognitive-trace *):not(#cognitive_trace_stream *) {
+  color: #1E293B !important;
+}
+
+/* Text gray elements should be higher weight or slate for readability */
+main .text-slate-400:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .text-slate-500:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+.main-content-area .text-slate-400:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+.main-content-area .text-slate-500:not(.cognitive-trace *):not(#cognitive_trace_stream *) {
+  color: #64748B !important;
+}
+
+/* Background list items, input components and textareas inside main content page */
+main textarea:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main input:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main select:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-950:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-950\/60:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-955\/15:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-950\/80:not(.cognitive-trace *):not(#cognitive_trace_stream *),
+main .bg-slate-950\/50:not(.cognitive-trace *):not(#cognitive_trace_stream *) {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+/* Highlight elements and action items retain proper coloration */
+main .text-cyan-400, main .text-emerald-400, main .text-rose-400 {
+  filter: saturate(1.4) contrast(1.1);
+}
+
+/* Selection and focus styling for inputs */
+main textarea:focus,
+main input:focus {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.1) !important;
+}
+
+/* Force standard system scrollbar for ease of navigation */
+.no-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+.no-scrollbar {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Trace console block remains in mockup dark palette for perfect visual hierarchy */
+.cognitive-trace,
+#cognitive_trace_stream,
+.cognitive-trace *,
+#cognitive_trace_stream *,
+main .cognitive-trace,
+main #cognitive_trace_stream,
+main .cognitive-trace *,
+main #cognitive_trace_stream * {
+  background-color: #1E293B !important;
+  color: #E2E8F0 !important;
+  border-color: #334155 !important;
+}
+
+.cognitive-trace .text-green-400,
+main #cognitive_trace_stream .text-green-400,
+.cognitive-trace .text-emerald-400,
+main #cognitive_trace_stream .text-emerald-400 {
+  color: #34D399 !important;
+}
+
+.cognitive-trace span,
+#cognitive_trace_stream span {
+  color: inherit;
+}

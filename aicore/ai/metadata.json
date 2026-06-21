@@ -1,0 +1,6 @@
+{
+  "name": "OMEG",
+  "description": "AI商业决策大脑",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
